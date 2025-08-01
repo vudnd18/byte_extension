@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Byte Extension",
+  "version": "1.0.0",
+  "description": "Chrome extension with backend login functionality",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "images/icons/icon16.png",
+      "48": "images/icons/icon48.png",
+      "128": "images/icons/icon128.png"
+    }
+  },
+  "permissions": ["storage", "identity", "cookies", "tabs"],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "http://localhost:1337/*",
+    "https://ads.tiktok.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://ads.tiktok.com/*"],
+      "js": ["content-tiktok.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["axios.min.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

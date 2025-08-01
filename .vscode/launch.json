@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "chrome",
+      "request": "attach",
+      "name": "Attach to Chrome",
+      "port": 9222,
+      "webRoot": "${workspaceFolder}", // Adjust this path to your project root
+      "urlFilter": "*", // Optional: Filter specific URLs if needed
+      "sourceMaps": true // Enable source maps for better debugging
+    }
+  ]
+}
